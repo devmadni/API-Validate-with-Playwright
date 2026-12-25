@@ -1,0 +1,61 @@
+name: CI/CD Pipeline
+
+# Run on every push to any branch, and on pull requests into main
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (syntax check)
+        run: npm run build
+
+      - name: Install Chrome for the browser tests
+        run: npx playwright install --with-deps chrome
+
+      - name: Run Playwright tests
+        run: npm test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+
+  docker:
+    name: Docker image
+    needs: build-and-test # only build the image when the tests pass
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Build the image and start the container
+        run: docker compose up -d --build --wait
+
+      - name: Check the running container
+        run: curl --fail http://localhost:3000/api/health
+
+      - name: Stop the container
+        if: always()
+        run: docker compose down
