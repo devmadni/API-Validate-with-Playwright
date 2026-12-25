@@ -1,3 +1,4 @@
+const path = require('node:path');
 const express = require('express');
 const usersRouter = require('./routes/users');
 const productsRouter = require('./routes/products');
@@ -6,6 +7,7 @@ const healthRouter = require('./routes/health');
 function createApp() {
   const app = express();
   app.use(express.json());
+  app.use(express.static(path.join(__dirname, '..', 'public'))); // web page
 
   app.use('/api/health', healthRouter);
   app.use('/api/users', usersRouter());
