@@ -1,9 +1,9 @@
 const { randomUUID } = require('node:crypto');
 const { ResourcePage } = require('./ResourcePage');
 
-class UsersPage extends ResourcePage {
+class EmployeesPage extends ResourcePage {
   constructor(request) {
-    super(request, '/api/users');
+    super(request, '/api/employees');
   }
 
   // A fresh email per call keeps tests independent when they run in parallel.
@@ -12,4 +12,4 @@ class UsersPage extends ResourcePage {
   }
 }
 
-module.exports = { UsersPage };
+module.exports = { EmployeesPage };
