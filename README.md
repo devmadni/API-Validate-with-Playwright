@@ -23,7 +23,15 @@ npm start
 ```
 
 `npm test` starts the API itself on port 3100. `npm start` serves it on port 3000.
-No browser download is needed, because these are API tests.
+The web page tests use your installed Google Chrome. To use Microsoft Edge instead:
+
+```powershell
+$env:BROWSER_CHANNEL='msedge'; npm test
+```
+
+## Web page
+
+Run `npm start` and open http://localhost:3000 to add, edit and delete users in the browser.
 
 ## Endpoints
 
@@ -62,4 +70,18 @@ Data is held in memory, so it resets when the server restarts.
 - `src/routes/users.js`, `products.js`, `health.js`: one file per resource
 - `src/server.js`: starts the server
 - `tests/users.spec.js`, `products.spec.js`, `general.spec.js`: Playwright API tests
+- `tests/users-ui.spec.js`: Playwright browser tests
+- `public/`: the web page
+- `pages/`: page objects
+- `tests/fixtures.js`: hands the page objects to each test
 - `playwright.config.js`: test settings and server startup
+
+## Page Object Model
+
+Each resource has a class in `pages/` that holds its path, its requests and its test data.
+`ResourcePage` has the shared CRUD methods, and `UsersPage` and `ProductsPage` extend it.
+Tests call methods such as `usersPage.create(data)` and keep the assertions themselves,
+so a changed endpoint only needs a change in one place.
+
+The web page has its own page object, `pages/UsersUiPage.js`, which holds the locators and
+user actions (`addUser`, `editUser`, `deleteUser`).
