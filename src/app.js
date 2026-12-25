@@ -1,6 +1,6 @@
 const path = require('node:path');
 const express = require('express');
-const usersRouter = require('./routes/users');
+const employeesRouter = require('./routes/employees');
 const productsRouter = require('./routes/products');
 const healthRouter = require('./routes/health');
 
@@ -10,7 +10,7 @@ function createApp() {
   app.use(express.static(path.join(__dirname, '..', 'public'))); // web page
 
   app.use('/api/health', healthRouter);
-  app.use('/api/users', usersRouter());
+  app.use('/api/employees', employeesRouter());
   app.use('/api/products', productsRouter());
 
   // Unknown routes

@@ -1,15 +1,15 @@
 const base = require('@playwright/test');
-const { UsersPage } = require('../pages/UsersPage');
+const { EmployeesPage } = require('../pages/EmployeesPage');
 const { ProductsPage } = require('../pages/ProductsPage');
 const { HealthPage } = require('../pages/HealthPage');
-const { UsersUiPage } = require('../pages/UsersUiPage');
+const { EmployeesUiPage } = require('../pages/EmployeesUiPage');
 
 // Gives every test ready-made page objects.
 const test = base.test.extend({
-  usersPage: async ({ request }, use) => use(new UsersPage(request)),
+  employeesPage: async ({ request }, use) => use(new EmployeesPage(request)),
   productsPage: async ({ request }, use) => use(new ProductsPage(request)),
   healthPage: async ({ request }, use) => use(new HealthPage(request)),
-  usersUiPage: async ({ page }, use) => use(new UsersUiPage(page)),
+  employeesUiPage: async ({ page }, use) => use(new EmployeesUiPage(page)),
 });
 
 module.exports = { test, expect: base.expect };

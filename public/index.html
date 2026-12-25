@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>User Manager</title>
+  <title>Employee Management System</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>User Manager</h1>
+      <h1>Employee Management System</h1>
       <p>Add, edit and remove the people on your team.</p>
     </header>
 
     <section class="card">
-      <h2 id="form-title">New user</h2>
-      <form id="user-form" novalidate>
+      <h2 id="form-title">New employee</h2>
+      <form id="employee-form" novalidate>
         <div class="fields">
           <label>Name <input name="name" autocomplete="off" placeholder="Ali Khan"></label>
           <label>Email <input name="email" type="email" autocomplete="off" placeholder="ali@example.com"></label>
@@ -25,21 +25,21 @@
         <p id="message" class="error" role="alert"></p>
         <div class="actions">
           <button type="button" id="cancel" class="secondary" hidden>Cancel</button>
-          <button type="submit" id="submit" class="primary">Add user</button>
+          <button type="submit" id="submit" class="primary">Add employee</button>
         </div>
       </form>
     </section>
 
     <section class="card">
       <div class="card-head">
-        <h2>Users</h2>
+        <h2>Employees</h2>
         <span id="count" class="badge">0</span>
       </div>
       <table>
         <thead><tr><th>Name</th><th>Email</th><th>Role</th><th><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody id="users"></tbody>
+        <tbody id="employees"></tbody>
       </table>
-      <p id="empty" class="empty" hidden>No users yet. Add your first one above.</p>
+      <p id="empty" class="empty" hidden>No employees yet. Add your first one above.</p>
     </section>
 
     <p id="status" class="toast" role="status"></p>

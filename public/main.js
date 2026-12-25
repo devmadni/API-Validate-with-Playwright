@@ -1,6 +1,6 @@
-const form = document.getElementById('user-form');
+const form = document.getElementById('employee-form');
 const formTitle = document.getElementById('form-title');
-const rows = document.getElementById('users');
+const rows = document.getElementById('employees');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const message = document.getElementById('message');
@@ -22,16 +22,16 @@ function resetForm() {
   editingId = null;
   form.reset();
   message.textContent = '';
-  formTitle.textContent = 'New user';
-  submitButton.textContent = 'Add user';
+  formTitle.textContent = 'New employee';
+  submitButton.textContent = 'Add employee';
   cancelButton.hidden = true;
 }
 
-function startEdit(user) {
-  editingId = user.id;
-  for (const field of ['name', 'email', 'role']) form.elements[field].value = user[field];
+function startEdit(employee) {
+  editingId = employee.id;
+  for (const field of ['name', 'email', 'role']) form.elements[field].value = employee[field];
   message.textContent = '';
-  formTitle.textContent = 'Edit user';
+  formTitle.textContent = 'Edit employee';
   submitButton.textContent = 'Save changes';
   cancelButton.hidden = false;
   form.elements.name.focus();
@@ -47,15 +47,15 @@ function button(text, className, label, onClick) {
   return element;
 }
 
-// textContent (not innerHTML) keeps user input from being run as HTML.
-function renderRow(user) {
+// textContent (not innerHTML) keeps employee input from being run as HTML.
+function renderRow(employee) {
   const row = document.createElement('tr');
-  for (const value of [user.name, user.email, user.role]) {
+  for (const value of [employee.name, employee.email, employee.role]) {
     row.insertCell().textContent = value;
   }
   row.insertCell().append(
-    button('Edit', 'secondary', `Edit ${user.name}`, () => startEdit(user)),
-    button('Delete', 'danger', `Delete ${user.name}`, () => removeUser(user))
+    button('Edit', 'secondary', `Edit ${employee.name}`, () => startEdit(employee)),
+    button('Delete', 'danger', `Delete ${employee.name}`, () => removeEmployee(employee))
   );
   return row;
 }
@@ -74,24 +74,24 @@ async function send(url, options) {
   return false;
 }
 
-async function loadUsers() {
+async function loadEmployees() {
   try {
-    const response = await fetch('/api/users');
-    const users = await response.json();
-    rows.replaceChildren(...users.map(renderRow));
-    count.textContent = users.length;
-    empty.hidden = users.length > 0;
+    const response = await fetch('/api/employees');
+    const employees = await response.json();
+    rows.replaceChildren(...employees.map(renderRow));
+    count.textContent = employees.length;
+    empty.hidden = employees.length > 0;
   } catch {
-    message.textContent = 'Could not load users. Please refresh the page.';
+    message.textContent = 'Could not load employees. Please refresh the page.';
   }
 }
 
-async function removeUser(user) {
-  if (!confirm(`Delete ${user.name}?`)) return;
-  if (!(await send(`/api/users/${user.id}`, { method: 'DELETE' }))) return loadUsers();
-  if (editingId === user.id) resetForm();
-  await loadUsers();
-  notify('User deleted');
+async function removeEmployee(employee) {
+  if (!confirm(`Delete ${employee.name}?`)) return;
+  if (!(await send(`/api/employees/${employee.id}`, { method: 'DELETE' }))) return loadEmployees();
+  if (editingId === employee.id) resetForm();
+  await loadEmployees();
+  notify('Employee deleted');
 }
 
 form.addEventListener('submit', async (event) => {
@@ -99,7 +99,7 @@ form.addEventListener('submit', async (event) => {
   const id = editingId;
 
   submitButton.disabled = true;
-  const saved = await send(id ? `/api/users/${id}` : '/api/users', {
+  const saved = await send(id ? `/api/employees/${id}` : '/api/employees', {
     method: id ? 'PUT' : 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(Object.fromEntries(new FormData(form))),
@@ -108,10 +108,10 @@ form.addEventListener('submit', async (event) => {
   if (!saved) return;
 
   resetForm();
-  await loadUsers();
-  notify(id ? 'Changes saved' : 'User added');
+  await loadEmployees();
+  notify(id ? 'Changes saved' : 'Employee added');
 });
 
 cancelButton.addEventListener('click', resetForm);
 
-loadUsers();
+loadEmployees();

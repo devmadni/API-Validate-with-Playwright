@@ -16,7 +16,7 @@ module.exports = defineConfig({
   // Playwright starts the Express server before the tests and stops it afterwards.
   webServer: {
     command: 'node src/server.js',
-    url: `${baseURL}/api/users`,
+    url: `${baseURL}/api/employees`,
     env: { PORT: String(PORT) },
     reuseExistingServer: false,
   },
