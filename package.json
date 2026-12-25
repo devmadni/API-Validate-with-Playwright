@@ -1,0 +1,17 @@
+{
+  "name": "api-validate-with-playwright",
+  "version": "1.0.0",
+  "description": "Express CRUD API validated with Playwright API tests",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
