@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: employee-management-system:latest
+    container_name: employee-management-system
+    ports:
+      - "3000:3000" # host:container
+    environment:
+      PORT: 3000
+    restart: unless-stopped
