@@ -1,4 +1,9 @@
-# API Validate with Playwright
+# Employee Management System
+
+Basic DevOps pipeline project (CS-4404): Git and GitHub, Docker, Docker Compose, GitHub Actions
+and a cloud deployment plan.
+
+![CI/CD Pipeline](https://github.com/devmadni/API-Validate-with-Playwright/actions/workflows/ci-cd.yml/badge.svg?branch=main)
 
 An Express REST API for employees (Create, Get, Update, Patch, Delete), tested with Playwright.
 
@@ -32,6 +37,29 @@ $env:BROWSER_CHANNEL='msedge'; npm test
 ## Web page
 
 Run `npm start` and open http://localhost:3000 to add, edit and delete employees in the browser.
+
+## Docker
+
+With Docker Desktop running:
+
+```powershell
+docker compose up -d --build
+```
+
+Open http://localhost:3000. Stop it with:
+
+```powershell
+docker compose down
+```
+
+## CI/CD
+
+`.github/workflows/ci-cd.yml` runs on every push: it installs dependencies, runs the build check
+and the Playwright tests, then builds the Docker image and checks the running container.
+
+## Cloud deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Endpoints
 
