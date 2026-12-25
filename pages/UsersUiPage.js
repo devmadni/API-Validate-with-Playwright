@@ -2,13 +2,14 @@
 class UsersUiPage {
   constructor(page) {
     this.page = page;
-    this.nameInput = page.getByLabel('Name');
-    this.emailInput = page.getByLabel('Email');
-    this.roleInput = page.getByLabel('Role');
+    this.nameInput = page.getByLabel('Name', { exact: true });
+    this.emailInput = page.getByLabel('Email', { exact: true });
+    this.roleInput = page.getByLabel('Role', { exact: true });
     this.addButton = page.getByRole('button', { name: 'Add user' });
     this.saveButton = page.getByRole('button', { name: 'Save changes' });
     this.cancelButton = page.getByRole('button', { name: 'Cancel' });
     this.message = page.getByRole('alert');
+    this.status = page.getByRole('status');
   }
 
   async goto() {
@@ -41,7 +42,9 @@ class UsersUiPage {
     await this.saveButton.click();
   }
 
-  async deleteUser(email) {
+  // Deleting asks for confirmation; accept: false presses Cancel in that dialog.
+  async deleteUser(email, { accept = true } = {}) {
+    this.page.once('dialog', (dialog) => (accept ? dialog.accept() : dialog.dismiss()));
     await this.row(email).getByRole('button', { name: 'Delete' }).click();
   }
 }

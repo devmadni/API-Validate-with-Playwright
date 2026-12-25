@@ -40,6 +40,15 @@ test.describe('User Manager web page', () => {
     await usersUiPage.deleteUser(user.email);
 
     await expect(usersUiPage.row(user.email)).toHaveCount(0);
+    await expect(usersUiPage.status).toHaveText('User deleted');
+  });
+
+  test('keeps the user when delete is not confirmed', async ({ usersUiPage, usersPage }) => {
+    const user = usersPage.newData();
+    await usersUiPage.addUser(user);
+    await usersUiPage.deleteUser(user.email, { accept: false });
+
+    await expect(usersUiPage.row(user.email)).toBeVisible();
   });
 
   test('shows errors for an empty form', async ({ usersUiPage }) => {

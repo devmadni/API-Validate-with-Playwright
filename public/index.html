@@ -4,35 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>User Manager</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
-    form { display: grid; gap: .5rem; margin-bottom: 1rem; }
-    label { display: grid; gap: .25rem; }
-    input, button { padding: .4rem; font: inherit; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #ddd; }
-    #message { min-height: 1.5rem; color: #b00020; }
-  </style>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <h1>User Manager</h1>
+  <main>
+    <header>
+      <h1>User Manager</h1>
+      <p>Add, edit and remove the people on your team.</p>
+    </header>
 
-  <form id="user-form" novalidate>
-    <label>Name <input name="name"></label>
-    <label>Email <input name="email" type="email"></label>
-    <label>Role <input name="role"></label>
-    <div>
-      <button type="submit" id="submit">Add user</button>
-      <button type="button" id="cancel" hidden>Cancel</button>
-    </div>
-  </form>
+    <section class="card">
+      <h2 id="form-title">New user</h2>
+      <form id="user-form" novalidate>
+        <div class="fields">
+          <label>Name <input name="name" autocomplete="off" placeholder="Ali Khan"></label>
+          <label>Email <input name="email" type="email" autocomplete="off" placeholder="ali@example.com"></label>
+          <label>Role <input name="role" autocomplete="off" placeholder="Tester"></label>
+        </div>
+        <p id="message" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancel" class="secondary" hidden>Cancel</button>
+          <button type="submit" id="submit" class="primary">Add user</button>
+        </div>
+      </form>
+    </section>
 
-  <p id="message" role="alert"></p>
+    <section class="card">
+      <div class="card-head">
+        <h2>Users</h2>
+        <span id="count" class="badge">0</span>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="users"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No users yet. Add your first one above.</p>
+    </section>
 
-  <table>
-    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
-    <tbody id="users"></tbody>
-  </table>
+    <p id="status" class="toast" role="status"></p>
+  </main>
 
   <script src="/main.js"></script>
 </body>
